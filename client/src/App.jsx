@@ -9,6 +9,8 @@ import ProfileSetup1 from "./pages/profile/ProfileSetup1";
 import ProfileSetup2 from "./pages/profile/ProfileSetup2";
 import AddMySkill from "./pages/profile/AddMySkill";
 import AddNeededSkill from "./pages/profile/AddNeededSkill";
+import AddTime from "./pages/booking/AddTime";
+import GetTime from "./pages/booking/GetTime";
 
 function Placeholder({ title }) {
     return (
@@ -35,7 +37,8 @@ export default function App() {
                     <Route path="/profile-setup-2" element={<ProfileSetup2 />} />
                     <Route path="/add-my-skill" element={<AddMySkill />} />
                     <Route path="/add-needed-skill" element={<AddNeededSkill />} />
-                    <Route path="/add-time" element={<Placeholder title="Add Time (Person 2)" />} />
+                    <Route path="/add-time" element={<AddTime />} />
+                    <Route path="/get-time/:mentorId" element={<GetTime />} />
                     <Route path="/schedule" element={<Placeholder title="My Schedule (Person 2)" />} />
                     <Route path="/chat" element={<Placeholder title="Chat (Person 2)" />} />
                     <Route path="/admin" element={<Placeholder title="Admin Dashboard" />} />

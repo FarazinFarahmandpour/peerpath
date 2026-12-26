@@ -16,8 +16,8 @@ app.use(express.json());
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
 // Person 1 (Taha): add your routes here
-// app.use("/api/auth", require("./routes/auth"));
-// app.use("/api/users", require("./routes/users"));
+app.use("/api/auth", require("./routes/auth"));
+app.use("/api/users", require("./routes/users"));
 
 // Person 2 (Arvin)
 app.use("/api/availability", require("./routes/availability"));

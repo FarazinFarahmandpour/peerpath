@@ -4,19 +4,22 @@ const User = require("../models/User");
 
 const router = express.Router();
 
+function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 // GET /api/mentors?q=python&minRating=4&sort=rating
 router.get("/", async (req, res) => {
     try {
         const { q, skill, minRating, sort } = req.query;
 
-        // فقط کاربرانی که حداقل یک مهارت برای آموزش دارند
         const filter = {
             role: "student",
             "mySkills.0": { $exists: true },
         };
 
         if (q && q.trim()) {
-            const regex = new RegExp(q.trim(), "i");
+            const regex = new RegExp(escapeRegex(q.trim()), "i");
             filter.$or = [
                 { fullName: regex },
                 { username: regex },
@@ -26,7 +29,7 @@ router.get("/", async (req, res) => {
         }
 
         if (skill && skill.trim()) {
-            filter["mySkills.name"] = new RegExp(skill.trim(), "i");
+            filter["mySkills.name"] = new RegExp(escapeRegex(skill.trim()), "i");
         }
 
         if (minRating) {

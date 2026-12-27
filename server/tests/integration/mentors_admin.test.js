@@ -63,6 +63,30 @@ describe("Mentors & Admin API", () => {
             .set("Authorization", admin.header);
         expect(delRes.status).toBe(200);
     });
+
+    test("handles regex special characters in mentor search without 500", async () => {
+        const res = await request(app).get("/api/mentors?q=(python");
+        expect(res.status).toBe(200);
+        expect(Array.isArray(res.body)).toBe(true);
+    });
+
+    test("returns completedClasses, movedCredits and danger-chats for admin", async () => {
+        const admin = await createUser("admin2", { role: "admin" });
+
+        const statsRes = await request(app)
+            .get("/api/admin/stats")
+            .set("Authorization", admin.header);
+        expect(statsRes.status).toBe(200);
+        expect(statsRes.body.completedClasses).toBe(0);
+        expect(statsRes.body.movedCredits).toBe(0);
+
+        const dangerRes = await request(app)
+            .get("/api/admin/danger-chats")
+            .set("Authorization", admin.header);
+        expect(dangerRes.status).toBe(200);
+        expect(Array.isArray(dangerRes.body)).toBe(true);
+    });
+
 });
 
 

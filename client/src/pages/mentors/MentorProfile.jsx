@@ -63,14 +63,14 @@ export default function MentorProfile() {
                             </p>
 
                             <div className="flex items-center gap-2 mt-3">
-                <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-xs font-bold">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    {mentor.ratingAvg ? mentor.ratingAvg.toFixed(1) : "New"} ({mentor.ratingCount || 0})
-                </span>
+                                <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-xs font-bold">
+                                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                                    {mentor.ratingAvg ? mentor.ratingAvg.toFixed(1) : "New"} ({mentor.ratingCount || 0})
+                                </span>
                                 {mentor.isVerified && (
                                     <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full text-xs font-semibold">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> .edu Verified
-                  </span>
+                                        <CheckCircle2 className="w-3.5 h-3.5" /> .edu Verified
+                                    </span>
                                 )}
                             </div>
 
@@ -83,7 +83,7 @@ export default function MentorProfile() {
                             </button>
                         </section>
 
-                        {/* Right Card: Bio & Skills */}
+                        {/* Right Card: Bio, Chart & Skills */}
                         <section className="md:col-span-2 space-y-5">
                             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                                 <h2 className="text-sm font-bold text-navy mb-2">About</h2>
@@ -91,6 +91,32 @@ export default function MentorProfile() {
                                     {mentor.bio || "No bio provided yet."}
                                 </p>
                             </div>
+
+                            {/* Skill Proficiency Chart */}
+                            {(mentor.mySkills || []).length > 0 && (
+                                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                                    <h2 className="text-sm font-bold text-navy mb-4">Skill Proficiency Chart</h2>
+                                    <div className="space-y-3">
+                                        {mentor.mySkills.map((skill, idx) => {
+                                            const pct = Math.min(100, Math.round((skill.level / 20) * 100));
+                                            return (
+                                                <div key={idx}>
+                                                    <div className="flex justify-between text-xs font-semibold text-navy mb-1">
+                                                        <span>{skill.name}</span>
+                                                        <span className="text-primary">{skill.level} / 20</span>
+                                                    </div>
+                                                    <div className="w-full h-2.5 bg-indigo-50 rounded-full overflow-hidden">
+                                                        <div
+                                                            className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-500"
+                                                            style={{ width: `${pct}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
 
                             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                                 <h2 className="text-sm font-bold text-navy mb-4">Skills Taught</h2>
@@ -105,8 +131,8 @@ export default function MentorProfile() {
                                                     <Sparkles className="w-4 h-4 text-primary" />
                                                     <span className="text-sm font-bold text-navy">{skill.name}</span>
                                                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">
-                            Level {skill.level}/20
-                          </span>
+                                                        Level {skill.level}/20
+                                                    </span>
                                                 </div>
                                                 {skill.info && (
                                                     <p className="text-xs text-gray-500 mt-1.5">{skill.info}</p>

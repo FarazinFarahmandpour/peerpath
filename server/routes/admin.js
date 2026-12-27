@@ -1,32 +1,65 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const User = require("../models/User");
+const Booking = require("../models/Booking");
+const Transaction = require("../models/Transaction");
+const Message = require("../models/Message");
 const auth = require("../middlewares/auth");
 const adminOnly = require("../middlewares/admin");
 
 const router = express.Router();
 
-// همه مسیرهای ادمین نیازمند لاگین و نقش admin هستند
 router.use(auth, adminOnly);
 
 // GET /api/admin/stats
 router.get("/stats", async (req, res) => {
     try {
-        const [totalUsers, verifiedUsers, pendingApproval, totalMentors] = await Promise.all([
+        const [
+            totalUsers,
+            verifiedUsers,
+            pendingApproval,
+            totalMentors,
+            completedClasses,
+            dangerChatsCount,
+            txAgg,
+        ] = await Promise.all([
             User.countDocuments({ role: "student" }),
             User.countDocuments({ role: "student", isVerified: true }),
             User.countDocuments({ role: "student", isAdminApproved: false }),
             User.countDocuments({ role: "student", "mySkills.0": { $exists: true } }),
+            Booking.countDocuments({ status: "completed" }),
+            Message.countDocuments({ isFlagged: true }),
+            Transaction.aggregate([{ $group: { _id: null, total: { $sum: "$amount" } } }]),
         ]);
+
+        const movedCredits = txAgg[0]?.total || 0;
 
         return res.json({
             totalUsers,
             verifiedUsers,
             pendingApproval,
             totalMentors,
+            completedClasses,
+            movedCredits,
+            dangerChatsCount,
         });
     } catch (error) {
         return res.status(500).json({ message: error.message || "Failed to fetch stats." });
+    }
+});
+
+// GET /api/admin/danger-chats
+router.get("/danger-chats", async (req, res) => {
+    try {
+        const flagged = await Message.find({ isFlagged: true })
+            .populate("senderId", "fullName username email")
+            .populate("receiverId", "fullName username email")
+            .sort({ createdAt: -1 })
+            .limit(100);
+
+        return res.json(flagged);
+    } catch (error) {
+        return res.status(500).json({ message: error.message || "Failed to fetch danger chats." });
     }
 });
 

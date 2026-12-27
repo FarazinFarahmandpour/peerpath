@@ -86,5 +86,6 @@ The frontend already calls these: `POST /auth/register`, `GET /auth/verify/:toke
 
 ## Links to the pages
 
+- `/chat/:peerId`: opens a chat with one person, also when there are no messages yet
 - `/add-time`: mentor adds a free time
 - `/get-time/:mentorId?skill=Data Structures`: learner picks a time. The mentor search on day 2 should link here.

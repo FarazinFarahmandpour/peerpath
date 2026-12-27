@@ -21,6 +21,7 @@ function ClassCard({ booking, isMentor, busy, onComplete }) {
     const { slot } = booking;
     const status = booking.isExpired ? "expired" : booking.status;
     const isActive = status === "accepted";
+    const peer = isMentor ? booking.learner : booking.mentor;
 
     return (
         <li
@@ -33,7 +34,7 @@ function ClassCard({ booking, isMentor, busy, onComplete }) {
                     <h3 className="text-base font-semibold truncate">{booking.skillName}</h3>
                     <p className="text-xs mt-0.5">
                         {isMentor ? "You teach" : "You learn from"}{" "}
-                        {getName(isMentor ? booking.learner : booking.mentor)}
+                        {getName(peer)}
                     </p>
                 </div>
                 <span className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold capitalize ${STATUS_STYLES[status]}`}>
@@ -58,6 +59,14 @@ function ClassCard({ booking, isMentor, busy, onComplete }) {
                 </>
             )}
 
+            {peer && (status === "pending" || isActive) && (
+                <Link
+                    to={`/chat/${peer._id}`}
+                    className="mt-3 block w-full py-2.5 rounded-full border border-navy text-navy text-xs font-semibold text-center"
+                >
+                    Message
+                </Link>
+            )}
             {isMentor && isActive && (
                 <button
                     onClick={onComplete}

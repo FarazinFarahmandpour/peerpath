@@ -27,6 +27,7 @@ Teach what you know. Learn what you need. Pay with time, not money.
 - [Getting Started](#-getting-started)
 - [Environment Variables](#-environment-variables)
 - [Testing](#-testing)
+- [Lighthouse Audit Report](#-lighthouse-audit-report)
 - [Troubleshooting](#-troubleshooting)
 - [Contributing](#-contributing)
 
@@ -67,7 +68,7 @@ The platform covers the whole mentoring cycle: verified university sign-up, ment
 ### 💬 Real-Time Chat & Safety Filter
 - Instant messaging powered by Socket.io
 - File uploads
-- Automatic detection of attempts to move contact or payment off the platform
+- Automatic detection of payment/money solicitation and profanity
 
 ### 🛡️ Admin Dashboard
 - Real-time platform statistics
@@ -167,6 +168,29 @@ The project includes **80+ unit and integration tests** written with Jest and Su
 cd server
 npm test
 ```
+
+| Test Suite | Type | Key Scenarios Covered | Status |
+|---|---|---|---|
+| `emailValidator.test.js` | Unit | Valid `.edu` emails vs non-university domains | Pass |
+| `time.test.js` | Unit | Slot time parsing, duration calculation, midnight bounds | Pass |
+| `safetyFilter.test.js` | Unit | Blocking money/payment keywords and profanity | Pass |
+| `auth.test.js` | Integration | `.edu` registration, unverified login block (403), verification, JWT login, profile update | Pass |
+| `availability.test.js` | Integration | Creating/listing future slots, overlap detection (409), invalid inputs | Pass |
+| `bookings.test.js` | Integration | Locking slots, credit reservation, expiration, accept/reject | Pass |
+| `wallet.test.js` | Integration | Atomic MongoDB transaction credit transfer on completion & 1–5 rating | Pass |
+| `chat.test.js` | Integration | Conversations, message history, file upload limits, flagged messages | Pass |
+| `mentors_admin.test.js` | Integration | Mentor search (with regex escape), admin stats, user approval, Danger Chats | Pass |
+
+## ⚡ Lighthouse Audit Report
+
+| Category | Score |
+|---|---|
+| **Performance** | `58 / 100` |
+| **Accessibility** | `96 / 100` |
+| **Best Practices** | `100 / 100` |
+| **SEO** | `83 / 100` |
+
+---
 
 ## 🩺 Troubleshooting
 

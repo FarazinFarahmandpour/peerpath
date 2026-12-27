@@ -11,6 +11,9 @@ import AddMySkill from "./pages/profile/AddMySkill";
 import AddNeededSkill from "./pages/profile/AddNeededSkill";
 import AddTime from "./pages/booking/AddTime";
 import GetTime from "./pages/booking/GetTime";
+import BookingSuccess from "./pages/booking/BookingSuccess";
+import ClassCompleted from "./pages/booking/ClassCompleted";
+import MySchedule from "./pages/booking/MySchedule";
 import FindMentor from "./pages/mentors/FindMentor";
 import MentorProfile from "./pages/mentors/MentorProfile";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -43,7 +46,9 @@ export default function App() {
                     <Route path="/add-needed-skill" element={<AddNeededSkill />} />
                     <Route path="/add-time" element={<AddTime />} />
                     <Route path="/get-time/:mentorId" element={<GetTime />} />
-                    <Route path="/schedule" element={<Placeholder title="My Schedule (Person 2)" />} />
+                    <Route path="/booking-success/:id" element={<BookingSuccess />} />
+                    <Route path="/class-completed/:id" element={<ClassCompleted />} />
+                    <Route path="/schedule" element={<MySchedule />} />
                     <Route path="/chat" element={<Placeholder title="Chat (Person 2)" />} />
                     <Route path="/admin" element={<AdminDashboard />} />
                     <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const { UPLOAD_DIR } = require("./middlewares/upload");
 
 // Load every model so their indexes are created on startup
 require("./models/User");
@@ -24,6 +25,8 @@ app.use("/api/admin", require("./routes/admin"));
 // Person 2 (Arvin)
 app.use("/api/availability", require("./routes/availability"));
 app.use("/api/bookings", require("./routes/bookings"));
+app.use("/api/chat", require("./routes/chat"));
+app.use("/uploads", express.static(UPLOAD_DIR, { setHeaders: (res) => res.set("X-Content-Type-Options", "nosniff") }));
 
 app.use((req, res) => res.status(404).json({ message: "Route not found." }));
 

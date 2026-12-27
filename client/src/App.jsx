@@ -11,6 +11,12 @@ import AddMySkill from "./pages/profile/AddMySkill";
 import AddNeededSkill from "./pages/profile/AddNeededSkill";
 import AddTime from "./pages/booking/AddTime";
 import GetTime from "./pages/booking/GetTime";
+import BookingSuccess from "./pages/booking/BookingSuccess";
+import ClassCompleted from "./pages/booking/ClassCompleted";
+import MySchedule from "./pages/booking/MySchedule";
+import FindMentor from "./pages/mentors/FindMentor";
+import MentorProfile from "./pages/mentors/MentorProfile";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function Placeholder({ title }) {
     return (
@@ -18,7 +24,7 @@ function Placeholder({ title }) {
             <Header />
             <main className="flex-1 flex flex-col items-center justify-center p-6 text-center">
                 <h1 className="text-2xl font-bold text-navy">{title}</h1>
-                <p className="text-sm text-gray-500 mt-2">Coming in Day 2</p>
+                <p className="text-sm text-gray-500 mt-2">Coming Soon</p>
             </main>
         </MobileContainer>
     );
@@ -29,7 +35,8 @@ export default function App() {
         <AuthProvider>
             <BrowserRouter>
                 <Routes>
-                    <Route path="/" element={<Placeholder title="Find a Mentor (Home)" />} />
+                    <Route path="/" element={<FindMentor />} />
+                    <Route path="/mentors/:id" element={<MentorProfile />} />
                     <Route path="/signup" element={<SignUp />} />
                     <Route path="/verify-email/:token?" element={<VerifyEmail />} />
                     <Route path="/login" element={<Login />} />
@@ -39,9 +46,11 @@ export default function App() {
                     <Route path="/add-needed-skill" element={<AddNeededSkill />} />
                     <Route path="/add-time" element={<AddTime />} />
                     <Route path="/get-time/:mentorId" element={<GetTime />} />
-                    <Route path="/schedule" element={<Placeholder title="My Schedule (Person 2)" />} />
+                    <Route path="/booking-success/:id" element={<BookingSuccess />} />
+                    <Route path="/class-completed/:id" element={<ClassCompleted />} />
+                    <Route path="/schedule" element={<MySchedule />} />
                     <Route path="/chat" element={<Placeholder title="Chat (Person 2)" />} />
-                    <Route path="/admin" element={<Placeholder title="Admin Dashboard" />} />
+                    <Route path="/admin" element={<AdminDashboard />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </BrowserRouter>

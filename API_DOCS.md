@@ -39,7 +39,40 @@ The first `npm test` downloads a temporary MongoDB. If the download is blocked, 
 - A slot is locked (`isBooked: true`) as soon as somebody books it.
 - A booking costs 1 credit. The credit moves when the class is completed, not when it is booked.
 - Open bookings (pending or accepted) reserve their credits, so 3 credits means 3 open bookings at most.
-- Day 2: rejecting a booking must set `isBooked` back to `false`.
+- Rejecting a booking frees the slot again.
+- A pending request expires when the class time starts. It can't be accepted anymore and it stops reserving a credit.
+
+## Ready (day 2, Arvin)
+
+| Method | Route | Body | Returns |
+|---|---|---|---|
+| GET | `/bookings/my-schedule` | | list of bookings with `slot`, `learner`, `mentor` and `isExpired` |
+| GET | `/bookings/:id` | | one booking, only for its learner or mentor |
+| PATCH | `/bookings/:id/status` | `{ status }`: `accepted` or `rejected` | the booking (mentor only) |
+| POST | `/bookings/:id/complete` | | the booking (mentor only). Moves the credit in one transaction |
+| POST | `/bookings/:id/rate` | `{ rating }`: 1 to 5 | the booking (learner only, once) |
+| GET | `/chat/conversations` | | `[{ peer, lastMessage }]`, newest first |
+| GET | `/chat/:peerId` | | `{ peer, messages }`, the last 100 messages |
+| POST | `/chat/upload` | form-data, field `file` (PNG, JPG, WEBP or PDF, up to 5 MB) | `{ attachmentUrl, attachmentType }` |
+
+### Socket.io
+
+Connect with `io("http://localhost:5000", { auth: { token } })`.
+
+| Event | Direction | Data |
+|---|---|---|
+| `room_join` | to server | `{ peerId }`, when a chat is opened |
+| `message_send` | to server | `{ receiverId, text, attachmentUrl }`, answers `{ ok, message }` |
+| `receive_message` | to client | the message |
+| `message_blocked` | to client | `{ text, reason, message }`, only for the sender |
+
+Files are served from `http://localhost:5000` + `attachmentUrl`. The filter only reads the text of a message, not the inside of files.
+
+### For the admin dashboard
+
+- Danger Chats: `Message.find({ isFlagged: true })`, the reason is in `flagReason`.
+- Completed classes: `Booking.countDocuments({ status: "completed" })`.
+- Moved credits: the sum of `amount` in `Transaction`.
 
 ## Auth and users (Taha)
 

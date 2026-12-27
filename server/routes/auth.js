@@ -61,7 +61,6 @@ router.post("/register", async (req, res) => {
         return res.status(201).json({
             message: "Registration successful. Please verify your university email.",
             user,
-            verifyToken,
         });
     } catch (error) {
         return res.status(500).json({ message: error.message || "Registration failed." });
@@ -81,7 +80,7 @@ router.get("/verify/:token", async (req, res) => {
         const user = await User.findByIdAndUpdate(
             payload.userId,
             { isVerified: true },
-            { new: true }
+            { returnDocument: "after" }
         );
 
         if (!user) {
@@ -115,6 +114,10 @@ router.post("/login", async (req, res) => {
         const isMatch = await bcrypt.compare(password, user.passwordHash);
         if (!isMatch) {
             return res.status(401).json({ message: "Invalid credentials." });
+        }
+
+        if (!user.isVerified) {
+            return res.status(403).json({ message: "Please verify your university email before logging in." });
         }
 
         const token = signToken(user._id);

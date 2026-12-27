@@ -1,3 +1,10 @@
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+// Must be set before the app is loaded, so tests don't fill the real uploads folder
+process.env.UPLOAD_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "peerpath-"));
+
 const mongoose = require("mongoose");
 const { MongoMemoryReplSet } = require("mongodb-memory-server");
 const connectDB = require("../config/db");
@@ -30,6 +37,7 @@ exports.clearDB = () =>
     Promise.all(Object.values(mongoose.models).map((model) => model.deleteMany({})));
 
 exports.stopDB = async () => {
+    fs.rmSync(process.env.UPLOAD_DIR, { recursive: true, force: true });
     await mongoose.disconnect();
     if (replSet) await replSet.stop();
 };

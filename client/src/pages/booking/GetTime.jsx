@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import MobileContainer from "../../components/MobileContainer";
 import Header from "../../components/Header";
@@ -27,7 +27,6 @@ export default function GetTime() {
     const [slotId, setSlotId] = useState("");
     const [note, setNote] = useState("");
     const [saving, setSaving] = useState(false);
-    const [booking, setBooking] = useState(null);
 
     const showDay = (key) => {
         setDay(key);
@@ -79,7 +78,7 @@ export default function GetTime() {
         try {
             setSaving(true);
             const res = await api.post("/bookings", { availabilityId: slotId, note });
-            setBooking(res.data);
+            navigate(`/booking-success/${res.data._id}`, { replace: true });
         } catch (err) {
             setError(err.response?.data?.message || "Booking failed. Please try again.");
             // Someone else took this slot, so remove it from the list
@@ -110,32 +109,6 @@ export default function GetTime() {
     }
 
     const mentorName = mentor.fullName || mentor.username;
-
-    // Day 2: replace this part with navigate("/booking-success", { state: booking })
-    if (booking) {
-        return (
-            <MobileContainer>
-                <Header />
-                <main className="flex-1 px-6 py-8 flex flex-col items-center text-center">
-                    <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center">
-                        <Check className="w-7 h-7 text-emerald-700" />
-                    </div>
-                    <h1 className="mt-4 text-xl font-bold text-navy">Request sent!</h1>
-                    <p className="mt-2 text-sm text-gray-600">
-                        {mentorName} needs to accept your {booking.skillName} class on{" "}
-                        {formatDate(booking.slot.date)} at {booking.slot.startTime}.
-                    </p>
-                    <p className="mt-4 text-xs text-gray-500">Ref number: {booking.refNumber}</p>
-                    <button
-                        onClick={() => navigate("/schedule")}
-                        className="mt-6 w-full py-3 rounded-full bg-primary hover:bg-primaryDark text-white font-semibold text-sm transition"
-                    >
-                        My Schedule
-                    </button>
-                </main>
-            </MobileContainer>
-        );
-    }
 
     return (
         <MobileContainer>

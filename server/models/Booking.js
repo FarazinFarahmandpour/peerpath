@@ -14,6 +14,7 @@ const bookingSchema = new mongoose.Schema(
             default: "pending",
         },
         refNumber: { type: String, required: true, unique: true },
+        completedAt: { type: Date, default: null },
         ratingGiven: { type: Number, min: 1, max: 5, default: null },
     },
     { timestamps: true }

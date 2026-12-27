@@ -176,19 +176,31 @@ npm test
 | `safetyFilter.test.js` | Unit | Blocking money/payment keywords and profanity | Pass |
 | `auth.test.js` | Integration | `.edu` registration, unverified login block (403), verification, JWT login, profile update | Pass |
 | `availability.test.js` | Integration | Creating/listing future slots, overlap detection (409), invalid inputs | Pass |
-| `bookings.test.js` | Integration | Locking slots, credit reservation, expiration, accept/reject | Pass |
-| `wallet.test.js` | Integration | Atomic MongoDB transaction credit transfer on completion & 1–5 rating | Pass |
+| `bookings.test.js` | Integration | Locking slots, credit reservation, two bookings at the same moment, rollback | Pass |
+| `wallet.test.js` | Integration | Schedule, accept/reject, expired requests, atomic credit transfer with rollback, 1–5 rating | Pass |
 | `chat.test.js` | Integration | Conversations, message history, file upload limits, flagged messages | Pass |
 | `mentors_admin.test.js` | Integration | Mentor search (with regex escape), admin stats, user approval, Danger Chats | Pass |
+| `searchSpeed.test.js` | Integration | Mentor search between 2000 students in under 1 second | Pass |
+| `deleteAccount.test.js` | Integration | Deleting an account with its messages, files, free times and open bookings | Pass |
 
 ## ⚡ Lighthouse Audit Report
 
 | Category | Score |
 |---|---|
-| **Performance** | `58 / 100` |
-| **Accessibility** | `96 / 100` |
-| **Best Practices** | `100 / 100` |
-| **SEO** | `83 / 100` |
+| **Performance** | `95 / 100` |
+| **Accessibility** | `100 / 100` |
+| **Best Practices** | `96 / 100` |
+| **SEO** | `92 / 100` |
+
+Measured with Lighthouse 13 on the home page of the production build:
+
+```bash
+cd client
+npm run build
+npm run preview -- --port 5173
+```
+
+The main pages were also scanned with axe-core for WCAG 2.1 A and AA, with no violations found.
 
 ---
 

@@ -1,7 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
-import MobileContainer from "./components/MobileContainer";
-import Header from "./components/Header";
 import ProtectedRoute from "./components/ProtectedRoute";
 import SignUp from "./pages/auth/SignUp";
 import VerifyEmail from "./pages/auth/VerifyEmail";
@@ -12,21 +10,13 @@ import AddMySkill from "./pages/profile/AddMySkill";
 import AddNeededSkill from "./pages/profile/AddNeededSkill";
 import AddTime from "./pages/booking/AddTime";
 import GetTime from "./pages/booking/GetTime";
+import BookingSuccess from "./pages/booking/BookingSuccess";
+import ClassCompleted from "./pages/booking/ClassCompleted";
+import MySchedule from "./pages/booking/MySchedule";
+import Chat from "./pages/chat/Chat";
 import FindMentor from "./pages/mentors/FindMentor";
 import MentorProfile from "./pages/mentors/MentorProfile";
 import AdminDashboard from "./pages/admin/AdminDashboard";
-
-function Placeholder({ title }) {
-    return (
-        <MobileContainer>
-            <Header />
-            <main className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-                <h1 className="text-2xl font-bold text-navy">{title}</h1>
-                <p className="text-sm text-gray-500 mt-2">Coming Soon</p>
-            </main>
-        </MobileContainer>
-    );
-}
 
 export default function App() {
     return (
@@ -93,15 +83,31 @@ export default function App() {
                         path="/schedule"
                         element={
                             <ProtectedRoute>
-                                <Placeholder title="My Schedule (Person 2)" />
+                                <MySchedule />
                             </ProtectedRoute>
                         }
                     />
                     <Route
-                        path="/chat"
+                        path="/booking-success/:id"
                         element={
                             <ProtectedRoute>
-                                <Placeholder title="Chat (Person 2)" />
+                                <BookingSuccess />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/class-completed/:id"
+                        element={
+                            <ProtectedRoute>
+                                <ClassCompleted />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/chat/:peerId?"
+                        element={
+                            <ProtectedRoute>
+                                <Chat />
                             </ProtectedRoute>
                         }
                     />

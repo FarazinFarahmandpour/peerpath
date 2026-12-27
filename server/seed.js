@@ -198,6 +198,35 @@ async function seed() {
             );
         }
 
+        // Python slot for Sina (used in the demo)
+        await Availability.findOneAndUpdate(
+            { mentorId: sinaDoc._id, date: "2027-05-10", startTime: "14:00" },
+            {
+                skillName: "Python",
+                location: "Online",
+                endTime: "14:45",
+                duration: 45,
+                isBooked: false,
+            },
+            { upsert: true }
+        );
+
+        // Student who waits for admin approval (used in the demo)
+        await User.findOneAndUpdate(
+            { email: "mina@aut.edu" },
+            {
+                username: "mina_new",
+                fullName: "Mina Sadeghi",
+                majorRole: "Computer Science",
+                passwordHash,
+                role: "student",
+                isVerified: true,
+                isAdminApproved: false,
+                timeCredits: 3,
+            },
+            { upsert: true }
+        );
+
         // 4. Flagged Danger Chat for Admin Dashboard demo (money/payment attempt)
         const existingFlag = await Message.findOne({ isFlagged: true });
         if (!existingFlag && sinaDoc) {

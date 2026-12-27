@@ -63,7 +63,7 @@ export default function ProfileSetup1() {
                         </button>
                         <div>
                             <p className="text-sm font-bold text-navy">Profile Set Up</p>
-                            <p className="text-xs text-gray-400">Add your details 1 of 2</p>
+                            <p className="text-xs text-gray-500">Add your details 1 of 2</p>
                         </div>
                     </div>
                     <button
@@ -101,7 +101,7 @@ export default function ProfileSetup1() {
                     <div>
                         <label className="text-xs font-semibold text-navy">Full Name*</label>
                         <div className="mt-1 flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2.5">
-                            <User className="w-4 h-4 text-gray-400" />
+                            <User className="w-4 h-4 text-gray-500" />
                             <input
                                 type="text"
                                 required
@@ -117,7 +117,7 @@ export default function ProfileSetup1() {
                     <div>
                         <label className="text-xs font-semibold text-navy">Major / Role*</label>
                         <div className="mt-1 flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2.5">
-                            <Briefcase className="w-4 h-4 text-gray-400" />
+                            <Briefcase className="w-4 h-4 text-gray-500" />
                             <input
                                 type="text"
                                 required
